@@ -1,3 +1,4 @@
+import { authController } from "@controllers/authController";
 import { homeController } from "@controllers/homeController";
 import { responsysController } from "@controllers/responsysController";
 import { Router } from "express";
@@ -9,5 +10,9 @@ router.get("/add-product", homeController.handleAddProduct);
 router.post("/responsys/register", responsysController.handleRegister);
 router.post("/responsys/signup_s2s", responsysController.handleSignupS2S);
 router.post("/responsys/trigger_s2s", responsysController.handleTriggerS2S);
+
+router.get("/api/register", authController.handleRegister);
+router.get("/api/login", authController.handleLogin);
+router.get("/api/profile", authController.handleProfile);
 
 export default router;

@@ -2,6 +2,7 @@ import { authController } from "@controllers/authController";
 import { homeController } from "@controllers/homeController";
 import { responsysController } from "@controllers/responsysController";
 import { Router } from "express";
+import { basicAuth } from "@middleware/isAuthenticated";
 
 const router = Router();
 
@@ -12,7 +13,7 @@ router.post("/responsys/signup_s2s", responsysController.handleSignupS2S);
 router.post("/responsys/trigger_s2s", responsysController.handleTriggerS2S);
 
 router.get("/api/register", authController.handleRegister);
-router.get("/api/login", authController.handleLogin);
-router.get("/api/profile", authController.handleProfile);
+router.post("/api/login", authController.handleLogin);
+router.get("/api/profile", basicAuth, authController.handleProfile);
 
 export default router;

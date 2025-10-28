@@ -8,6 +8,8 @@ import morgan from "morgan";
 import router from "@routes/index"
 import { connectDB } from "@config/database";
 import { Product } from "@models/Product";
+import session from "express-session";
+import passport from "@config/passport";
 
 dotenv.config();
 
@@ -22,6 +24,8 @@ const logStream = fs.createWriteStream(logFile, { flags: "a" });
 app.use(morgan("combined", { stream: logStream }));
 app.use(morgan("dev"));        // log request to console
 app.use(express.json());
+
+app.use(passport.initialize());
 
 app.use("/", router);
 
